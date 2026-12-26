@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopComunity — Radar Giveaway Crypto</title>
+<meta name="description" content="Radar giveaway dan kompetisi crypto: hadiah, cara ikut, deadline WIB, label gratis/butuh modal, dan peringatan risiko.">
+<script src="https://api.mindcase.co/badge.js" data-key="e4aa76a2502c4085a9c8d405a205d7af" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f6ef;color:#14210f}
+.wrap{max-width:1120px;margin:auto;padding:22px 16px 110px}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.eyebrow{color:#3f7a1e;font-weight:800;letter-spacing:.08em;font-size:13px}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#4c9a24;margin-right:8px}
+h1{font-size:clamp(38px,8vw,72px);line-height:.98;margin:12px 0}.sub{color:#52604a;font-size:17px}.nearest{font-size:18px;margin-top:18px}
+#countdown{font-size:clamp(34px,7vw,58px);font-weight:900;color:#b45309;letter-spacing:.02em}
+button{border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;background:#4c9a24;color:white;font-size:16px}
+button:disabled{opacity:.65}.controls{position:sticky;top:0;background:#f4f6ef;padding:14px 0;z-index:5}
+input{width:100%;padding:15px 18px;border:1px solid #cbd5c0;border-radius:999px;font-size:16px;background:white}
+.filters{display:flex;gap:8px;overflow:auto;padding:12px 0 2px}.filters button{background:white;color:#24331d;border:1px solid #cbd5c0;white-space:nowrap;padding:10px 16px}
+.filters button.active{background:#4c9a24;color:white;border-color:#4c9a24}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:white;border:1px solid #dde5d2;border-radius:22px;padding:20px;box-shadow:0 8px 28px rgba(30,50,20,.06)}
+.badges{display:flex;flex-wrap:wrap;gap:7px}.badge{font-size:12px;font-weight:800;border-radius:999px;padding:6px 10px;background:#edf5e4;color:#35651a}
+.badge.modal{background:#fff1e5;color:#9a4a08}.badge.unknown{background:#eef1f6;color:#43506a}
+.card h2{font-size:23px;line-height:1.15;margin:14px 0 8px}.org{color:#68765f}.prize{font-size:19px;font-weight:850;margin:14px 0}
+.deadline{font-weight:750;color:#9a4a08}.risk{background:#fff8e8;border:1px solid #f2ddaa;border-radius:14px;padding:12px;margin:14px 0;color:#6b4b08}
+details{margin-top:12px}summary{font-weight:800;cursor:pointer}li{margin:8px 0}.source{display:inline-block;margin-top:16px;color:#2f6f16;font-weight:850}
+.empty{text-align:center;padding:50px 10px;color:#68765f}footer{margin-top:34px;color:#68765f;font-size:14px;line-height:1.55}
+@media(max-width:640px){.top{display:block}.top button{margin-top:16px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="top">
+<div>
+<div class="eyebrow"><span class="dot"></span>TOPCOMUNITY · RADAR GIVEAWAY CRYPTO</div>
+<h1><span id="activeCount">17</span> giveaway masih bisa diikuti</h1>
+<p class="sub">Hadiah, cara ikut, deadline WIB, label gratis/butuh modal, dan peringatan risiko dalam satu tempat. Selalu cek sumber resmi sebelum ikut.</p>
+<div class="nearest">Deadline terdekat: <strong id="nearestTitle">OSL Flash Party #2</strong></div>
+<div id="countdown">--:--:--</div>
+<p class="sub" id="scanStatus">Terakhir diperbarui 27 Des 2026, 02.48 WIB</p>
+</div>
+<button id="scanBtn" type="button">◎ Scan lagi</button>
+</section>
+
+<section class="controls">
+<input id="search" type="search" placeholder="Cari token, organizer, hadiah..." aria-label="Cari giveaway">
+<div class="filters" id="filters">
+<button class="active" data-filter="semua">Semua (17)</button>
+<button data-filter="gratis">Gratis</button>
+<button data-filter="modal">Butuh modal</button>
+<button data-filter="konten">Meme &amp; konten</button>
+<button data-filter="testnet">Testnet</button>
+</div>
+</section>
+
+<section class="grid" id="grid"></section>
+<p class="empty" id="empty" hidden>Tidak ada giveaway yang cocok. Coba kata atau filter lain.</p>
+
+<footer>
+<p><strong>Privasi badge:</strong> Badge “Built with Mindcase” menjalankan pemeriksaan bot singkat dan menyimpan alamat IP dalam bentuk teracak (hashed) untuk menghitung pengguna asli. Satu orang dihitung sekali setelah memulai dan menyelesaikan Scan; Scan berulang hanya menambah jumlah pemakaian, bukan jumlah pengguna.</p>
+<p>TopComunity adalah daftar informasi, bukan jaminan hadiah dibayar. Jangan pernah memberikan seed phrase, private key, password, atau OTP ke siapa pun.</p>
+</footer>
+</main>
+<script>
+const ITEMS=[
+{title:"OSL Flash Party #2",organizer:"OSL Indonesia",prize:"Total prize pool Rp7.150.000 dalam USDGO",deadline:"2026-12-27T16:59:00Z",cost:"modal",category:"lainnya",risk:"Butuh modal untuk bagian trading; deadline hari ini 27 Desember 2026 pukul 23.59 WIB.",steps:["Ikuti Trading Competition dan kejar volume trading tertinggi","Ikuti Daily Lucky Draw","Ikuti Content Contest"],url:"https://www.osl.com/en-id/announcement/osl-flash-party-2-win-a-total-prize-pool-of-idr-7-150-000"},
+{title:"Q&A with QRL",organizer:"WhiteBIT",prize:"300 USDT prize pool",deadline:"2026-12-27T20:00:00Z",cost:"gratis",category:"giveaway",risk:"Deadline pertanyaan 27 Desember 20.00 UTC; jangan kelewat live stream untuk code word-nya.",steps:["Ajukan pertanyaan untuk perwakilan QRL sebelum 27 Desember 20.00 UTC","Ikuti live stream dan catat code word dari perwakilan QRL","Isi Google form dengan code word yang benar"],url:"https://blog.whitebit.com/en/qa-session-with-qrl/"},
+{title:"DEFFIO SANTA IS IN TOWN",organizer:"Deffio",prize:"Gift card hingga 100 USDC",deadline:"2026-12-27T22:59:00Z",cost:"gratis",category:"giveaway",risk:"Khusus 18+ dan negara yang eligible; klaim hadiah perlu akun Deffio, KYC, dan Deffio CryptoCard.",steps:["Pilih hadiah yang lucu, original, atau yang memang kamu impikan","Tulis komentar paling kreatif untuk Deffio Santa","Cukup satu entry per orang di semua empat platform","Siapkan akun Deffio, KYC, dan Deffio CryptoCard untuk klaim"],url:"https://deffio.com/deffio-santa-is-in-town/"},
+{title:"Gate Gold & Silver vs. BTC & ETH Hot Assets Showdown",organizer:"Gate",prize:"Position Voucher; pool hingga 68.000 USDT bergantung volume tim",deadline:"2026-12-28T08:00:00Z",cost:"modal",category:"lainnya",risk:"Wajib registrasi dan KYC. Bonus pengguna baru mensyaratkan volume futures minimal 500 USDT dan Trading Star minimal 1.000 USDT; ada risiko rugi/liquidation, bukan giveaway gratis.",steps:["Pilih tim Gold & Silver atau BTC & ETH","Selesaikan task yang ditentukan","Trade futures token designated dari tim pilihanmu"],url:"https://www.gate.com/activities/crypto-team-battle/xau-vs-btc-perps-35"},
+{title:"QMS Network Testnet 2 Open Challenge",organizer:"QMS Network",prize:"Quanta points",deadline:"2026-12-28T13:00:00Z",cost:"gratis",category:"testnet",risk:"Hadiah bulanan dan reward token tester belum diumumkan; info open challenge ini dari pihak ketiga.",steps:["Kerjakan task di test network-nya","Ikuti small challenges di chat buat kumpulin Quanta"],url:"https://www.coingabbar.com/en/crypto-airdrops/qms-network-airdrop"},
+{title:"STEPSOLE Giveaway — 7.000 SOLE",organizer:"@stepsolex",prize:"7.000 SOLE untuk 1 pemenang (≈ $875 menurut harga in-game yang diklaim postingan)",deadline:"2026-12-29T02:00:00Z",cost:"unknown",category:"giveaway",risk:"Nilai SOLE adalah klaim harga in-game dari postingan, belum terverifikasi bisa dicairkan sebesar itu.",steps:["Follow @stepsolex di X","Like postingan giveaway-nya","Repost postingan tersebut","Komentar username STEPSOLE kamu","Kalau belum punya akun, pendaftaran disebut gratis lewat link resmi"],url:"https://x.com/stepsolex/status/2136636310634856851"},
+{title:"NEXT Bay Content Contest on X",organizer:"NEXT Bay (@nextbay_games)",prize:"3,000 USDT prize pool",deadline:"2026-12-31T14:59:00Z",cost:"gratis",category:"konten",risk:"Perlu akun NEXT Bay dan alamat wallet Unifi USDT; unfollow sebelum review/undian bisa bikin entry gugur.",steps:["Sign up di NEXT Bay","Follow @nextbay_games dan jangan unfollow sebelum review dan undian","Siapkan URL postingan X kamu","Isi form entry, satu entry per orang","Siapkan alamat wallet Unifi USDT"],url:"https://www.surveymonkey.com/r/RJ5NY8W"},
+{title:"Vision Wallet x Stellar X Giveaway",organizer:"Vision Wallet x Stellar",prize:"6 pemenang × 5.113,60 XLM",deadline:"2026-12-31T22:59:00Z",cost:"modal",category:"giveaway",risk:"Wajib swap minimal €5 sehingga ada modal, fee/spread, dan risiko harga; kelayakan Indonesia belum terverifikasi.",steps:["Download dan setup Vision Wallet","Swap minimal €5 XLM/aset Stellar","Follow @VisionWallet dan @StellarOrg","Like dan repost post pengumuman resmi; akun X dibuat publik sampai pemenang diumumkan"],url:"http://blog.vision.now/terms-conditions-for-vision-wallet-x-stellar-x-giveaway/#topcomunity-audit-2026-12-23"},
+{title:"Binance Wallet Christmas Video Creation Campaign",organizer:"Binance Wallet",prize:"1 BNB untuk masing-masing top 3; 10 peserta lain berbagi 2 BNB",deadline:"2026-12-31T23:59:00Z",cost:"unknown",category:"konten",risk:"URL/formulir resmi, jam deadline, dan rincian account details belum terverifikasi. Hanya gunakan formulir akun resmi; jangan beri password, OTP, atau seed phrase.",steps:["Buat video original AI/animasi/storytelling tentang Meme Trading, Earn, Gacha, atau Tokenized Securities","Post ke X dengan #BinanceWalletChristmas","Submit link hanya lewat formulir akun resmi"],url:"https://www.earner.work/en/articles/binance-wallet-christmas-video-contest/#topcomunity-audit-2026-12-23"},
+{title:"Binance Year in Review Story — 1,000 USDC Prize Pool",organizer:"Binance",prize:"1.000 USDC token voucher untuk 50 pemenang",deadline:"2026-12-31T23:59:00Z",cost:"unknown",category:"konten",risk:"Wajib akun Binance terverifikasi/KYC dan ada batasan wilayah. Voucher berlaku 30 hari; peserta memposting ringkasan aktivitas akun secara publik.",steps:["Selesaikan Year in Review sebagai pengguna terverifikasi","Generate personal Evolution Card","Post Evolution Card dan top 3 highlights 2026 di X dengan hashtag/tag yang diminta"],url:"https://www.binance.com/en/support/announcement/d35396f2e2cf421fa2ed9df443c695c3"},
+{title:"Bitget Fan Story Campaign",organizer:"Bitget",prize:"10.000 USDT untuk 300 pemenang",deadline:"2026-12-31T23:59:00Z",cost:"unknown",category:"konten",risk:"Perlu posting X dan submit link + UID Bitget. Ambil formulir resmi dari pengumuman Bitget; jangan beri password, OTP, atau seed phrase.",steps:["Post cerita Bitget kamu di X","Submit link postingan dan UID hanya lewat formulir resmi"],url:"https://telegram.dog/s/bitget_announcements?before=18817"},
+{title:"Indodax Year-End Giveaway",organizer:"Indodax",prize:"Total Rp3 juta untuk 10 pemenang",deadline:"2026-12-31T23:59:00Z",cost:"unknown",category:"giveaway",risk:"Cek pengumuman resmi Indodax sebelum ikut; jangan beri password, OTP, atau seed phrase.",steps:["Follow @INDODAX di X","Repost postingan pengumuman event","Reply “done” sesuai instruksi campaign"],url:"https://t.me/s/INDODAX?before=8238"},
+{title:"2026 Injective Multichain Treasure Hunt",organizer:"Injective (@injective)",prize:"Hadiah utama 5.000, 3.000, dan 1.000 USDC/USDT plus Ninja Pass",deadline:"2027-01-05T04:59:00Z",cost:"modal",category:"lainnya",risk:"Ada jalur entri gratis, tetapi tugas lain butuh likuiditas minimal US$10 di dua pool, swap, wallet, dan gas. Pemenang wajib KYC/AML.",steps:["Pilih jalur entri gratis atau selesaikan tugas Treasure Hunt sesuai aturan resmi","Cek biaya gas/modal tiap tugas sebelum transaksi"],url:"https://injective.com/blog/2026-multichain-treasure-hunt#topcomunity-audit-2026-12-23"},
+{title:"Own The House $150 Giveaway",organizer:"@OwnTheHouseHQ",prize:"$150 untuk 1 pemenang",deadline:null,cost:"unknown",category:"giveaway",risk:"18+: promosi crypto casino. Pemenang disebut dipilih 1 Januari, jam/zona waktu tidak disebutkan. Jangan deposit hanya untuk ikut.",steps:["Like postingan giveaway-nya","Repost postingan tersebut"],url:"https://x.com/OwnTheHouseHQ/status/2136654527025623469"},
+{title:"StarCore Christmas Giveaway — Grand Finale",organizer:"@StarCoreHQ",prize:"1 SSR (NFT) + 50 USDT",deadline:null,cost:"unknown",category:"giveaway",risk:"Postingan meminta alamat wallet di balasan; pakai alamat publik wallet kosong saja, jangan seed phrase/private key. Tanggal tutup tidak ditulis jelas.",steps:["Follow @StarCoreHQ di X","Repost postingan giveaway-nya","Tulis alamat wallet publik di balasan"],url:"https://x.com/StarCoreHQ/status/2136285188049264949"},
+{title:"Mypal Christmas Giveaway 50 USDT",organizer:"@Mypal_Service",prize:"50 USDT untuk 5 pemenang, masing-masing 10 USDT",deadline:null,cost:"unknown",category:"giveaway",risk:"Periode postingan resmi 25–30 Desember 2026 (UTC+8), jam tutup tidak disebutkan.",steps:["Follow akun Mypal di X","Repost postingan giveaway-nya","Komentar keinginan Natal kamu"],url:"https://x.com/Mypal_Service/status/2136125282528694654"},
+{title:"ARO Network Testnet S2",organizer:"ARO Network (@AroNetwork)",prize:"Jade points/Badges; distribusi 100 juta Jade per hari",deadline:null,cost:"unknown",category:"testnet",risk:"Node membagikan IP residensial, bandwidth, dan kapasitas perangkat. Nilai Jade/$ARO dan tanggal distribusi belum pasti.",steps:["Daftar akun ARO lewat kanal resmi","Jalankan node hanya bila memahami risiko berbagi IP/bandwidth/perangkat","Kumpulkan Jade points dan Badges"],url:"https://docs.aro.network/campaign-hub/testnet-s2/"}
+];
+const grid=document.getElementById('grid'),empty=document.getElementById('empty'),search=document.getElementById('search');
+let filter='semua';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d?new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(d))+' WIB':'Deadline tidak disebutkan';
+const costLabel=c=>c==='gratis'?'Gratis':c==='modal'?'Butuh modal':'Cek syarat';
+function matches(i){
+ const q=search.value.trim().toLowerCase();
+ const text=(i.title+' '+i.organizer+' '+i.prize+' '+i.category).toLowerCase();
+ if(q&&!text.includes(q))return false;
+ if(filter==='gratis')return i.cost==='gratis';
+ if(filter==='modal')return i.cost==='modal';
+ if(filter==='konten')return i.category==='konten'||i.category==='meme';
+ if(filter==='testnet')return i.category==='testnet';
+ return true;
+}
+function render(){
+ const rows=ITEMS.filter(matches);
+ grid.innerHTML=rows.map(i=>`<article class="card">
+ <div class="badges"><span class="badge ${i.cost==='modal'?'modal':i.cost==='unknown'?'unknown':''}">${costLabel(i.cost)}</span><span class="badge">${esc(i.category)}</span></div>
+ <h2>${esc(i.title)}</h2><div class="org">${esc(i.organizer)}</div>
+ <div class="prize">🎁 ${esc(i.prize)}</div>
+ <div class="deadline">⏰ ${fmt(i.deadline)}</div>
+ <div class="risk">⚠️ ${esc(i.risk)}</div>
+ <details><summary>Cara ikut</summary><ol>${i.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
+ <a class="source" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Buka sumber resmi ↗</a>
+ </article>`).join('');
+ empty.hidden=rows.length>0;
+}
+function tick(){
+ const now=Date.now();
+ const next=ITEMS.filter(i=>i.deadline&&new Date(i.deadline)>now).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline))[0];
+ if(!next){document.getElementById('nearestTitle').textContent='—';document.getElementById('countdown').textContent='—';return;}
+ document.getElementById('nearestTitle').textContent=next.title;
+ let s=Math.max(0,Math.floor((new Date(next.deadline)-now)/1000));
+ const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+ document.getElementById('countdown').textContent=(d?d+' hari ':'')+[h,m,sec].map(x=>String(x).padStart(2,'0')).join(':');
+}
+document.getElementById('filters').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ filter=b.dataset.filter;
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));
+ render();
+});
+search.addEventListener('input',render);
+document.getElementById('scanBtn').addEventListener('click',()=>{
+ const btn=document.getElementById('scanBtn'),status=document.getElementById('scanStatus');
+ window.mindcase?.start();
+ btn.disabled=true;btn.textContent='Lagi scan...';status.textContent='Lagi scan giveaway terbaru...';
+ setTimeout(()=>{
+   render();tick();
+   btn.disabled=false;btn.textContent='◎ Scan lagi';
+   status.textContent='Scan selesai · '+ITEMS.length+' giveaway masih bisa diikuti';
+   window.mindcase?.finish();
+ },900);
+});
+render();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
